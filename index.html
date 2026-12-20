@@ -7,6 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Keuangan WS Multimedia</title>
 <meta name="theme-color" content="#0f1312">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
@@ -161,35 +162,38 @@ dialog h3{font-size:20px;margin:6px 0 0;font-weight:600}
 .ulist{margin-top:8px}.ib.s{width:36px;height:36px}
 #ptr{position:fixed;z-index:12;top:70px;left:50%;width:40px;height:40px;border-radius:50%;background:var(--sf2);display:grid;place-items:center;opacity:0;transform:translate(-50%,0);transition:opacity .2s,transform .3s var(--ease-out);box-shadow:0 2px 8px rgba(0,0,0,.25);pointer-events:none}
 .lg{min-height:100dvh;display:grid;place-items:center;padding:20px;position:relative;overflow:hidden}
-.lg-mark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:min(34vw,380px);font-weight:800;letter-spacing:-.06em;line-height:1;color:transparent;-webkit-text-stroke:2px color-mix(in oklab,var(--tx) 11%,transparent);user-select:none;pointer-events:none}
+.lg-mark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:min(40vw,460px);font-weight:800;letter-spacing:-.06em;line-height:1;color:transparent;-webkit-text-stroke:2px color-mix(in oklab,var(--tx) 11%,transparent);user-select:none;pointer-events:none;transition:transform .5s var(--ease-out)}
 .lg-card{position:relative;width:min(380px,100%);padding:30px 24px 22px;border-radius:32px;text-align:center;background:color-mix(in oklab,var(--n0) 58%,transparent);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);border:1px solid color-mix(in oklab,var(--n0) 70%,transparent);box-shadow:0 12px 40px rgba(0,0,0,.14)}
 .lg-logo{width:56px;height:56px;margin:0 auto 14px;border-radius:18px;background:var(--tx);color:var(--bg);display:grid;place-items:center}
 .lg-card h2{margin:0 0 4px;font-size:26px;letter-spacing:-.01em}.lg-card p{margin:0 0 18px;color:var(--mu)}
-.gbtn{display:flex;justify-content:center;min-height:44px;align-items:center;color-scheme:light}
+.gbtn2{width:100%;height:52px;border-radius:26px;border:1px solid var(--ol);background:#fff;color:#1f1f1f;font:inherit;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;gap:10px;transition:background .2s,transform .15s var(--ease-out),opacity .2s}
+.gbtn2:hover{background:#f4f7f6}.gbtn2:active{transform:scale(.98)}.gbtn2[disabled]{opacity:.55}
+html[data-theme=dark] .gbtn2{background:color-mix(in oklab,var(--tx) 8%,transparent);color:var(--tx)}html[data-theme=dark] .gbtn2:hover{background:var(--hv)}
 .or{display:flex;align-items:center;gap:10px;margin:16px 0;color:var(--mu);font-size:12px}.or::before,.or::after{content:'';flex:1;height:1px;background:var(--ol)}
 .pill{width:100%;height:52px;border-radius:26px;border:1px solid var(--ol);background:color-mix(in oklab,var(--n0) 55%,transparent);color:var(--tx);padding:0 20px;margin-bottom:10px;font:inherit;text-align:center;transition:border-color .2s,box-shadow .2s}
 .pill:focus{outline:none;border-color:var(--tx);box-shadow:0 0 0 1px var(--tx)}
-.pbtn{width:100%;height:52px;border-radius:26px;border:0;background:var(--tx);color:var(--bg);font-weight:600;font-size:15px;transition:transform .15s var(--ease-out),opacity .2s}
+.pbtn{width:100%;height:52px;border-radius:26px;border:0;background:var(--tx);color:var(--bg);font:inherit;font-weight:600;font-size:15px;transition:transform .15s var(--ease-out),opacity .2s}
 .pbtn:active{transform:scale(.97)}.pbtn[disabled]{opacity:.5}
+#lerr{min-height:20px;margin:12px 0 4px;color:var(--out);font-size:13px}
 #diag{margin:6px 0 10px;padding:10px 14px;border-radius:14px;background:color-mix(in oklab,var(--out) 14%,transparent);color:var(--tx);font-size:12.5px;text-align:left}
-#lerr{min-height:20px;margin:12px 0 4px;color:var(--out);font-size:13px}.lg-card small{color:var(--mu)}
+.lg-card small{color:var(--mu)}
 </style>
 </head>
 <body>
 <div id="login" class="lg">
-  <div class="lg-mark" aria-hidden="true">WSM</div>
+  <div class="lg-mark" id="lgMark" aria-hidden="true">WSM</div>
   <form class="lg-card" id="lgForm" novalidate>
     <div class="lg-logo"><i class="ms">account_balance_wallet</i></div>
     <h2>Selamat datang</h2>
     <p>Masuk untuk mengelola keuangan<br>WS Multimedia</p>
-    <div id="gBtn" class="gbtn"></div>
+    <button type="button" class="gbtn2" id="bGoogle"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Lanjutkan dengan Google</span></button>
     <div class="or"><span>atau pakai PIN</span></div>
     <input id="lEmail" class="pill" type="email" autocomplete="username" placeholder="Email" aria-label="Email">
     <input id="pin" class="pill" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN" aria-label="PIN">
     <button class="pbtn" id="bMasuk" type="submit">Masuk</button>
     <p id="lerr" role="alert"></p>
     <p id="diag" class="diag" hidden></p>
-    <small>Akses terbatas · WS Multimedia</small>
+    <small>Akses terbatas &middot; WS Multimedia &middot; v5</small>
   </form>
 </div>
 
@@ -269,7 +273,7 @@ const CONFIG={
   INVOICE_URL:'https://invoice.layka.my.id'
 };
 </script>
-<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="https://accounts.google.com/gsi/client?hl=id" async defer></script>
 <script src="https://cdn.jsdelivr.net/npm/motion@12.23.12/dist/motion.js"></script>
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -314,7 +318,7 @@ document.addEventListener('pointerdown',e=>{ // efek riak
 
 /* ---- tema & aksen ---- */
 const AKS=[['teal','Teal','#00695f'],['blue','Biru','#1a5fb4'],['violet','Ungu','#6a45c9'],['orange','Oranye','#a24b00']];
-function setTema(t){document.documentElement.dataset.theme=t;$('#themeIc').textContent=t==='dark'?'light_mode':'dark_mode'}
+function setTema(t){document.documentElement.dataset.theme=t;$('#themeIc').textContent=t==='dark'?'light_mode':'dark_mode';if(window.__gr)window.__gr()}
 function setAksen(a){document.documentElement.dataset.accent=a;$$('#accMenu button').forEach(b=>b.classList.toggle('on',b.dataset.a===a))}
 setTema(store.get('tema')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
 $('#accMenu').innerHTML=AKS.map(a=>`<button data-a="${a[0]}"><i style="background:${a[2]}"></i>${a[1]}</button>`).join('');setAksen(store.get('aksen')||'teal');
@@ -350,10 +354,20 @@ async function masukPin(){
   b.disabled=false;
 }
 function googleInit(n=0){
-  if(/ISI_|^$/.test(CONFIG.GOOGLE_CLIENT_ID)){$('#gBtn').innerHTML='<small>Login Google belum diatur. Pakai email dan PIN.</small>';return}
-  if(!(window.google&&google.accounts&&google.accounts.id)){if(n<40)setTimeout(()=>googleInit(n+1),250);return}
-  google.accounts.id.initialize({client_id:CONFIG.GOOGLE_CLIENT_ID,auto_select:false,callback:async r=>{try{mulaiApp(await api('loginGoogle',{idToken:r.credential}))}catch(e){gagal(e)}}});
-  google.accounts.id.renderButton($('#gBtn'),{theme:'filled_black',shape:'pill',size:'large',text:'continue_with',width:Math.min(300,innerWidth-100)});
+  const b=$('#bGoogle');
+  if(/ISI_|^$/.test(CONFIG.GOOGLE_CLIENT_ID)){b.onclick=()=>gagal(new Error('Login Google belum diatur. Pakai email dan PIN.'));return}
+  b.onclick=()=>gagal(new Error('Google belum siap. Tunggu sebentar, lalu tekan lagi.'));
+  if(!(window.google&&google.accounts&&google.accounts.oauth2)){if(n<40)setTimeout(()=>googleInit(n+1),250);return}
+  const tc=google.accounts.oauth2.initTokenClient({
+    client_id:CONFIG.GOOGLE_CLIENT_ID,scope:'openid email profile',
+    callback:async r=>{
+      if(r.error){gagal(new Error(r.error==='access_denied'?'Login Google dibatalkan.':'Login Google gagal ('+r.error+').'));b.disabled=false;return}
+      try{mulaiApp(await api('loginGoogle',{accessToken:r.access_token}))}catch(e){gagal(e)}
+      b.disabled=false;
+    },
+    error_callback:e=>{b.disabled=false;if(!e||e.type!=='popup_closed')gagal(new Error('Jendela Google tidak bisa dibuka. Izinkan popup untuk situs ini.'))}
+  });
+  b.onclick=()=>{$('#lerr').textContent='';b.disabled=true;tc.requestAccessToken({prompt:'select_account'})};
 }
 async function pulihSesi(){
   const s=JSON.parse(store.get('sesi')||'null');if(!s||Date.now()-s.at>5.5*36e5)return;
@@ -626,6 +640,7 @@ async function diagnosa(){
     if(!c.pengguna)return t('Daftar pengguna masih kosong. Jalankan fungsi siapkan sekali lagi.');
   }catch(e){if(/Sesi/.test(pesan(e))){$('#lerr').textContent='';return t('Code.gs di Apps Script masih versi lama. Tempel Code.gs yang baru, lalu Deploy, Kelola deployment, ikon pensil, Versi baru, Deploy.')}t('Server belum tersambung. Cek: (1) alamat API di index.html, (2) Deploy Apps Script diatur "Siapa saja", (3) Code.gs sudah diganti dan di-deploy versi baru.')}
 }
+if(matchMedia('(hover:hover)').matches&&!RM.matches)$('#login').addEventListener('pointermove',e=>{$('#lgMark').style.transform=`translate(calc(-50% + ${(e.clientX/innerWidth-.5)*26}px),calc(-50% + ${(e.clientY/innerHeight-.5)*18}px))`});
 googleInit();pulihSesi();diagnosa();
 </script>
 </body>
